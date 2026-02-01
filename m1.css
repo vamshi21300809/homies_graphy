@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+header {
+    background: #fff;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 30px;
+}
+
+li {
+    position: relative;
+    padding: 10px 0;
+}
+
+.dropdown {
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 5px;
+}
+
+li:hover > .dropdown {
+    display: flex;
+}
+
+.dropdown li {
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.hero {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('hero-bg.jpg');
+    background-size: cover;
+    color: white;
+}
+
+.cta-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #fff;
+    color: #000;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+#features, #services, #contact {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+}
+
+.features-container, .services-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+
+.features-container div, .service-card {
+    flex: 1;
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    transition: 0.5s ease;
+    background: #fff;
+}
+
+.features-container div:hover, .service-card:hover {
+    background-color: black;
+    color: white;
+    transform: scale(1.03);
+}
+
+.features-container div:hover i, .service-card:hover i {
+    color: white;
+}
+
+i {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+img, video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.price {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #666;
+}
+
+form {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.social-links i {
+    margin: 20px 10px;
+    font-size: 1.5rem;
+}
+
+.check, .menu-btn {
+    display: none;
+}
+
+footer{
+    text-align: center;
+    position: relative;
+    bottom: 50px;
+}
+
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+        cursor: pointer;
+    }
+
+    ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+    }
+
+    .check:checked ~ ul {
+        display: flex;
+    }
+
+    .features-container, .services-grid {
+        flex-direction: column;
+    }
+}
